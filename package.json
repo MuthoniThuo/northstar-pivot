@@ -1,0 +1,25 @@
+{
+  "name": "northstar-inventory-serverless",
+  "version": "1.0.0",
+  "description": "Northstar Retail Co. Live Inventory Sync - Architectural Pivot (Polling to Webhook)",
+  "main": "src/localServer.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/localServer.js",
+    "test": "node --test test/inventory.test.js test/polling.test.js",
+    "demo": "node scripts/demo.js",
+    "demo:polling": "node scripts/demoPolling.js"
+  },
+  "keywords": [
+    "serverless",
+    "inventory-sync",
+    "polling",
+    "webhooks",
+    "faas",
+    "retail",
+    "idempotency",
+    "hmac-sha256"
+  ],
+  "author": "Northstar Retail Engineering",
+  "license": "MIT"
+}
