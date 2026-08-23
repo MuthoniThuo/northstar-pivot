@@ -6,9 +6,11 @@
   "type": "module",
   "scripts": {
     "start": "node src/localServer.js",
-    "test": "node --test test/inventory.test.js test/polling.test.js",
+    "test": "node --test test/inventory.test.js test/polling.test.js test/webhook.test.js",
     "demo": "node scripts/demo.js",
-    "demo:polling": "node scripts/demoPolling.js"
+    "demo:polling": "node scripts/demoPolling.js",
+    "demo:webhook": "node scripts/demoWebhook.js",
+    "compare:sync": "node scripts/compareSync.js"
   },
   "keywords": [
     "serverless",

@@ -48,6 +48,15 @@ export class MockErpSystem {
           'WH-WEST': 0,
           'RETAIL-01': 0
         }
+      },
+      {
+        sku: 'NS-BOTTLE-004',
+        name: 'HydroGrip 32oz Insulated Flask',
+        warehouses: {
+          'WH-EAST': 50,
+          'WH-WEST': 45,
+          'RETAIL-01': 15
+        }
       }
     ];
 

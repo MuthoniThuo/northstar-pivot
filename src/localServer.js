@@ -3,6 +3,7 @@ import url from 'node:url';
 import { handler as checkStockHandler } from './handlers/checkStock.js';
 import { handler as syncInventoryHandler } from './handlers/syncInventory.js';
 import { handler as reserveStockHandler } from './handlers/reserveStock.js';
+import { handler as webhookReceiverHandler } from './handlers/webhookReceiver.js';
 import { handler as healthHandler } from './handlers/health.js';
 
 const PORT = process.env.PORT || 3000;
@@ -55,7 +56,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type,Authorization,X-Request-Id,Idempotency-Key'
+      'Access-Control-Allow-Headers': 'Content-Type,Authorization,X-Request-Id,Idempotency-Key,X-Northstar-Signature,X-Event-ID,X-Timestamp'
     });
     res.end();
     return;
@@ -73,6 +74,8 @@ const server = http.createServer(async (req, res) => {
       response = await syncInventoryHandler(event, context);
     } else if ((pathname === '/inventory/reserve' || pathname === '/inventory/release') && method === 'POST') {
       response = await reserveStockHandler(event, context);
+    } else if ((pathname === '/webhooks/inventory-update' || pathname === '/webhooks/erp' || pathname === '/inventory/webhook') && method === 'POST') {
+      response = await webhookReceiverHandler(event, context);
     } else {
       response = {
         statusCode: 404,
@@ -85,7 +88,8 @@ const server = http.createServer(async (req, res) => {
             'GET  /inventory/catalog',
             'POST /inventory/sync',
             'POST /inventory/reserve',
-            'POST /inventory/release'
+            'POST /inventory/release',
+            'POST /webhooks/inventory-update (HMAC Signed)'
           ]
         })
       };
@@ -113,6 +117,7 @@ if (process.env.NODE_ENV !== 'test') {
     console.log(`  - GET  http://localhost:${PORT}/inventory/catalog`);
     console.log(`  - POST http://localhost:${PORT}/inventory/sync`);
     console.log(`  - POST http://localhost:${PORT}/inventory/reserve`);
+    console.log(`  - POST http://localhost:${PORT}/webhooks/inventory-update`);
     console.log(`  - GET  http://localhost:${PORT}/health\n`);
   });
 }
